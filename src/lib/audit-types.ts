@@ -1,0 +1,1 @@
+export const AUDIT_TYPES = ["client", "project", "task", "milestone", "deliverable", "file", "invoice", "member", "invitation", "organization", "subscription", "user", "plan"].map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));

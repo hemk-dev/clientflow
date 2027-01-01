@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --radius: 0.5rem;
+  --background: #f4f7f6;
+  --foreground: #14221e;
+  --card: #ffffff;
+  --card-foreground: #14221e;
+  --popover: #ffffff;
+  --popover-foreground: #14221e;
+  --primary: #0d5c48;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eeec;
+  --secondary-foreground: #14221e;
+  --muted: #edf2f0;
+  --muted-foreground: #57665f;
+  --accent: #e8eeec;
+  --accent-foreground: #14221e;
+  --destructive: #b3261e;
+  --border: #dae3e0;
+  --input: #c3d0cb;
+  --ring: #0d7a5f;
+  --pine: #0e2a23;
+  --pine-soft: #17392f;
+  --marigold: #f0b13c;
+
+  --good: #0b6b4f; --good-bg: #dff3ea;
+  --info: #26549f; --info-bg: #e4ecfa;
+  --warn: #8a4b00; --warn-bg: #fcefd6;
+  --bad: #a3211a; --bad-bg: #fbe6e4;
+  --review: #7a3568; --review-bg: #f6e7f1;
+  --neutral: #4d5b55; --neutral-bg: #e9eeec;
+
+  --chart-1: #00896a;
+  --chart-2: #c9701a;
+  --chart-3: #3b6fd4;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pine: var(--pine);
+  --color-pine-soft: var(--pine-soft);
+  --color-marigold: var(--marigold);
+  --color-good: var(--good); --color-good-bg: var(--good-bg);
+  --color-info: var(--info); --color-info-bg: var(--info-bg);
+  --color-warn: var(--warn); --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad); --color-bad-bg: var(--bad-bg);
+  --color-review: var(--review); --color-review-bg: var(--review-bg);
+  --color-neutral: var(--neutral); --color-neutral-bg: var(--neutral-bg);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-hanken), sans-serif;
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 3px);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 5rem; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.015em; }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary { cursor: pointer; }
+  /* Keeps visually hidden text inside a scroller from widening the page. */
+  [class*="overflow-x-auto"] { position: relative; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@layer components {
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+  .field { width: 100%; min-height: 2.5rem; border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--card); padding: 0.45rem 0.75rem; font-size: 1rem; line-height: 1.5; transition: border-color 120ms ease, box-shadow 120ms ease; }
+  .field:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent); }
+  .field[aria-invalid="true"] { border-color: var(--destructive); }
+  .field:disabled { background: var(--muted); color: var(--muted-foreground); }
+  select.field { appearance: none; padding-right: 2.1rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2357665f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.65rem center; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .tbl th { text-align: left; font-weight: 600; color: var(--muted-foreground); font-size: 0.82rem; padding: 0.7rem 1rem; white-space: nowrap; border-bottom: 1px solid var(--border); }
+  .tbl td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .tbl tbody tr:last-child td { border-bottom: 0; }
+  .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { .tbl.rows tbody tr:hover { background: color-mix(in srgb, var(--muted) 55%, transparent); } }
+  .link { color: var(--primary); font-weight: 600; text-underline-offset: 3px; }
+  .link:hover { text-decoration: underline; }
+}
+@media (max-width: 639px) { .tbl th, .tbl td { padding-inline: 0.6rem; } .tbl th:first-child, .tbl td:first-child { padding-left: 1rem; } .tbl th:last-child, .tbl td:last-child { padding-right: 1rem; } }
+@media (min-width: 640px) { .field { font-size: 0.925rem; } }
+
+/* Public pages only. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 700ms var(--ease-out) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @supports (animation-timeline: view()) {
+    .relay-line { animation: grow linear both; animation-timeline: view(); animation-range: entry 30% exit 20%; }
+    .relay-step { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes arrive { from { opacity: 0.25; transform: translateY(36px); } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
