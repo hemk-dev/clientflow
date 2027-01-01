@@ -4,6 +4,60 @@ Client and project management for freelancers and agencies. Every organization g
 
 Next.js (App Router, Server Actions, Route Handlers), TypeScript, Tailwind, shadcn/ui, PostgreSQL with Prisma, Auth.js, Stripe, S3, Pusher, Inngest, Resend.
 
+![ClientFlow landing page, with a slider between what the team sees and what the client sees](docs/images/landing.png)
+
+**Contents:** [Features](#features) · [Screenshots](#screenshots) · [Run it locally](#run-it-locally) · [Services](#what-each-service-adds) · [Deploy to Vercel](#deploy-to-vercel) · [Architecture](#how-it-is-put-together) · [Checks](#checks)
+
+## Features
+
+### For the team
+
+- **Clients**: a pipeline from lead to active client, contact details, and a log of calls, emails, meetings and notes.
+- **Projects**: budget, deadline, team, milestones, deliverables, files, discussion and activity in one place. Progress follows the completed tasks.
+- **Tasks**: a drag-and-drop board that also works from the keyboard, plus a list view. Priorities, subtasks, dependencies, comments with mentions, estimates and time tracking.
+- **Invoices**: line items, tax and discounts, PDF download, part payments, refunds and reminders. Clients can pay by card into the agency's own Stripe account.
+- **Files**: uploads up to 50 MB on projects, tasks and deliverables. Each file is either team only or shared with the client, and its real content is checked against its type.
+- **Team**: email invitations, five roles, permissions per person, and workload.
+- **Reports**: revenue, labour cost, profit per project and team productivity, with CSV export.
+- **Notifications**: in the app and by email, with preferences per person.
+
+### For the client
+
+- **A separate portal** under the agency's name, for projects, files and invoices.
+- **Approvals**: approve a deliverable or ask for changes.
+- **Private by default**: clients never see budgets, margins, internal comments or tasks that were not shared with them.
+
+### For the platform owner
+
+- **Subscriptions**: monthly and yearly plans with trials, and limits on people, clients, projects and storage.
+- **Platform admin**: organizations, users, plans and prices, recurring revenue and a full audit log. Organizations can be suspended and restored.
+
+### Security
+
+- **Tenant isolation** in the data layer and again in the database.
+- **Permission checks on the server** for every action.
+- **Accounts**: email confirmation, password reset, optional Google sign-in, and a list of active sessions that can be signed out.
+
+## Screenshots
+
+The screenshots show the sample data from `npm run db:seed:demo`.
+
+| Dashboard | Task board |
+|---|---|
+| ![Dashboard with key figures, tasks, revenue chart and recent activity](docs/images/dashboard.png) | ![Task board with four columns from to do to completed](docs/images/board.png) |
+| **Project** | **Invoice** |
+| ![Project page with progress, budget, profit and invoices](docs/images/project.png) | ![Invoice with line items, tax and payments](docs/images/invoice.png) |
+| **Reports** | **Client portal** |
+| ![Reports with received revenue and labour cost by month](docs/images/reports.png) | ![Client portal with work to review and an invoice to pay](docs/images/portal.png) |
+
+**On a phone**
+
+<p>
+  <img src="docs/images/landing-phone.png" alt="Landing page on a phone" width="270">
+  &nbsp;
+  <img src="docs/images/portal-phone.png" alt="Client portal on a phone" width="270">
+</p>
+
 ## Run it locally
 
 You need Node 22.12 or newer and a PostgreSQL database (Neon works, also for development).
